@@ -1,0 +1,31 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# Environment / secrets
+.env
+.env.local
+*.pem
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Frontend (React on Vercel)
+node_modules/
+.vercel/
+dist/
+build/
+
+# Logs
+*.log
+
+# Built artifacts
+*.faiss
+faiss-index/
