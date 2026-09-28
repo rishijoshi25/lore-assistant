@@ -29,3 +29,4 @@ build/
 # Built artifacts
 *.faiss
 faiss-index/
+faiss_index/metadata.json

@@ -13,7 +13,7 @@ Expects each file in lore_docs/ to look like:
     <article text>
 
 Usage:
-    pip install boto3 faiss-cpu numpy
+    pip install boto3 faiss-cpu numpy dotenv
     python ingest.py
 """
 
@@ -35,9 +35,9 @@ AWS_REGION = os.getenv("AWS_REGION")
 S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME")
 S3_INDEX_KEY = "faiss_index/index.faiss"
 S3_METADATA_KEY = "faiss_index/metadata.json"
-S3_RAW_DOCS_PREFIX = "raw_docs/"
+S3_LORE_DOCS_PREFIX = "lore_docs/"
 
-LORE_DOCS_DIR = Path("raw_docs")
+LORE_DOCS_DIR = Path("lore_docs")
 LOCAL_INDEX_DIR = Path("faiss_index")
 LOCAL_INDEX_PATH = LOCAL_INDEX_DIR / "index.faiss"
 LOCAL_METADATA_PATH = LOCAL_INDEX_DIR / "metadata.json"
@@ -240,7 +240,7 @@ def upload_to_s3() -> None:
     print(f"Uploaded {LOCAL_METADATA_PATH} -> s3://{S3_BUCKET_NAME}/{S3_METADATA_KEY}")
 
     for file_path in LORE_DOCS_DIR.glob("*.txt"):
-        key = S3_RAW_DOCS_PREFIX + file_path.name
+        key = S3_LORE_DOCS_PREFIX + file_path.name
         s3.upload_file(str(file_path), S3_BUCKET_NAME, key)
         print(f"Uploaded {file_path} -> s3://{S3_BUCKET_NAME}/{key}")
     
