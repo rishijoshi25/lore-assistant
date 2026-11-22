@@ -49,11 +49,9 @@ CHUNK_SIZE_WORDS = 200
 CHUNK_OVERLAP_WORDS = 30
 
 EMBED_BATCH_SIZE = 20
-# Free tier allows ~100 embedding requests per minute, and each chunk in a
-# batch seems to count as one. 20 chunks every 13s is about 90 per minute.
 EMBED_BATCH_DELAY_SECONDS = 13.0
 EMBED_MAX_RETRIES = 5
-RATE_LIMIT_WAIT_SECONDS = 40  # the API asked for ~31s; add a margin
+RATE_LIMIT_WAIT_SECONDS = 40
 
 
 def parse_lore_file(path: Path) -> dict:
@@ -213,7 +211,7 @@ def embed_all_chunks(client, records: list[dict]) -> list[dict]:
                         print(f"Rate limit hit, waiting {RATE_LIMIT_WAIT_SECONDS}s...")
                         time.sleep(RATE_LIMIT_WAIT_SECONDS)
                     else:
-                        time.sleep(2 ** attempt)  # short backoff for other errors
+                        time.sleep(2 ** attempt)
 
         if embeddings is None:
             print(f"Giving up on chunks {start + 1}-{start + len(batch)}")
@@ -232,8 +230,6 @@ def embed_all_chunks(client, records: list[dict]) -> list[dict]:
 def build_faiss_index(records: list[dict]):
     embeddings = np.array([r["embedding"] for r in records], dtype="float32")
 
-    # Scale every vector to length 1 so L2 distance ranks results the same way
-    # cosine similarity would. The Lambda must do the same to the query vector.
     faiss.normalize_L2(embeddings)
 
     dim = embeddings.shape[1]
