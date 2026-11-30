@@ -1,4 +1,4 @@
-title: Ciri
+title: Triss Merigold
 source_url: https://witcher.fandom.com/wiki/Triss_Merigold
 category: character
 ---

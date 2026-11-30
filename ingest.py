@@ -30,14 +30,13 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-# Must run before reading any environment variables or creating the client.
 load_dotenv()
 
 AWS_REGION = os.getenv("AWS_REGION")
 S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME")
-S3_INDEX_KEY = "faiss_index/index.faiss"
-S3_METADATA_KEY = "faiss_index/metadata.json"
-S3_LORE_DOCS_PREFIX = "lore_docs/"
+S3_INDEX_KEY = os.getenv("S3_INDEX_KEY")
+S3_METADATA_KEY = os.getenv("S3_METADATA_KEY")
+S3_LORE_DOCS_PREFIX = os.getenv("S3_LORE_DOCS_PREFIX")
 
 LORE_DOCS_DIR = Path("lore_docs")
 LOCAL_INDEX_DIR = Path("faiss_index")
